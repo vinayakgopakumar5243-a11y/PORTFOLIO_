@@ -1,19 +1,26 @@
-
-(()=>{
-const home=document.getElementById('homepage'),pages={'project/pune-metro':document.getElementById('pune-metro-page'),'project/montwin':document.getElementById('montwin-page'),'project/jj-interiors':document.getElementById('jj-interiors-page'),'projects':document.getElementById('projects-page'),'about':document.getElementById('about-page'),'project/krisp':document.getElementById('krisp-page')};
-function route(){
- const hash=location.hash.slice(1),page=Object.hasOwn(pages,hash)?pages[hash]:null,returning=home.hidden;
- for(const view of Object.values(pages))view.hidden=view!==page;
- home.hidden=Boolean(page);
- if(page){
-   document.title=page.querySelector('h1').textContent+' — Vinayak Gopakumar';
-   window.scrollTo({top:0,behavior:'instant'});
-   page.querySelector('h1').setAttribute('tabindex','-1');
-   page.querySelector('h1').focus({preventScroll:true});
- }else{
-   document.title='Vinayak Gopakumar — UI/UX & Graphic Designer';
-   requestAnimationFrame(()=>{const target=document.getElementById(['work','contact'].includes(hash)?hash:'hero');if(returning||hash){target.tabIndex=-1;target.focus({preventScroll:true})}if(hash==='contact')document.getElementById('contact').scrollIntoView({behavior:returning||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});else if(hash==='work')document.getElementById('work').scrollIntoView({behavior:returning||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});else if(hash==='home')window.scrollTo({top:0,behavior:'instant'});});
- }
-}
-window.addEventListener('hashchange',route);route();
+(() => {
+  const legacy = ['pune-metro','montwin','krisp','jj-interiors','aerofarms','near-doc'];
+  function redirect() {
+    const id = location.hash.slice(1);
+    if (id === 'about' || id === 'projects') location.replace(id === 'about' ? 'about.html' : 'work.html');
+    else if (id.startsWith('project/') && legacy.includes(id.slice(8))) location.replace(id.slice(8) + '.html');
+  }
+  redirect();
+  window.addEventListener('hashchange',redirect);
+  const root = document.documentElement;
+  const button = document.querySelector('[data-theme-toggle]');
+  function sync() {
+    button.setAttribute('aria-label',root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    document.dispatchEvent(new CustomEvent('portfolio:themechange',{detail:{theme:root.dataset.theme}}));
+  }
+  button.addEventListener('click',()=>{
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('vg-theme',root.dataset.theme); } catch {}
+    sync();
+  });
+  window.addEventListener('pageshow',()=>{
+    try {root.dataset.theme=localStorage.getItem('vg-theme') || root.dataset.theme} catch {}
+    sync();
+  });
+  sync();
 })();
