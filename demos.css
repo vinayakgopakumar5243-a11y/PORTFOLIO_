@@ -1,0 +1,28 @@
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.actions button,#phone{min-height:46px;padding:11px 19px;border-radius:40px;font-size:16px;font-weight:600;background:var(--ink);color:var(--paper)}
+#phone{margin-bottom:16px}
+@media(max-width:750px){#phone{display:none}}
+.farm-study.compact{max-width:390px;margin:auto;grid-template-columns:1fr;gap:22px;padding:24px}
+.room{position:relative;--reveal:100%}
+.room img+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+.room:after{content:'';position:absolute;left:var(--reveal);top:0;bottom:0;border-left:2px solid white}
+.room+.actions{margin-top:16px}
+#finish{flex:1;min-width:110px;height:44px;accent-color:var(--accent);cursor:ew-resize}
+.labels figure a{background:#ebe7de;display:grid;place-items:center;border-radius:10px;aspect-ratio:6/5}
+.labels img{width:90%;height:auto;max-height:38vw;object-fit:contain;border-radius:0}
+@media(max-width:750px){.labels img{max-height:68vw}}
+[data-booking]{background:#ffe4d4;color:#221a16;--brand:#ad3705;padding:clamp(12px,5vw,78px);border-radius:12px;margin-top:var(--gap);color-scheme:light}
+[data-booking=metro]{background:#e5dff0;--brand:#702985}
+.simulation{background:white;max-width:424px;margin:auto;padding:clamp(18px,3vw,38px);border-radius:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:17px;box-shadow:0 10px 42px #23133814}
+.simulation small{letter-spacing:.1em;text-transform:uppercase;font-weight:bold;color:var(--brand);font-size:12px}
+.simulation h3{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.045em}
+.simulation label{font-size:14px;font-weight:600}
+.simulation select{display:block;margin-top:6px;width:100%;padding:12px 6px;background:#fafafa;border:1px solid #888;border-radius:9px;font:400 16px/1.4 Arial;color:#171717}
+.simulation button[type=submit]{background:var(--brand);color:white;flex:auto}
+.simulation button[type=button]{background:#eee;color:#222}
+.simulation :focus-visible{outline:3px solid #173faa;outline-offset:3px}
+.intro .jump{display:flex;width:fit-content;margin-top:8px}.room{aspect-ratio:1.45;overflow:hidden;border-radius:10px}.room img:first-child{height:100%;object-fit:cover}.farm-study.compact .farm-image{aspect-ratio:1.18;width:100%}#walkthrough{scroll-margin-top:24px}

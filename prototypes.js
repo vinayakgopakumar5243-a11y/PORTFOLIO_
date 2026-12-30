@@ -1,6 +1,7 @@
 // Paste a public HTTPS prototype link between each pair of quotes.
 // Empty entries stay hidden.
 const prototypeLinks = {
+  "pune-metro": "",
   aerofarms: "",
   "near-doc": ""
 };
