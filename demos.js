@@ -64,7 +64,7 @@
   function render(focus){
     const trip=choices.route || 'Vanaz → Civil Court';
     const fare=38*Number(choices.people||1);
-    const doctor=choices.doctor || 'Dr Meera Shah · General medicine';
+    const doctor=choices.doctor || 'Dr Meera Shah';
     const slot=[choices.day,choices.time].join(' · ');
     const title=(metro?['Plan your trip','Check your route','Review & pay','Demo ticket ready']:['Choose a doctor','Pick a time','Review your visit','Demo complete'])[step];
     const content=metro?[
@@ -73,7 +73,7 @@
       `<strong>${trip}</strong><div>Passengers · ${choices.people}</div><b>Total ₹${fare}</b><div>Simulated payment. No charge.</div>`,
       `<strong>${trip}</strong><div>Passengers · ${choices.people} · ₹${fare}</div><b>Sample only · Invalid for travel</b>`
     ]:[
-      fields('Doctor & specialty','doctor',['Dr Meera Shah · General medicine','Dr Arun Roy · Dermatology','Dr Anu Menon · Paediatrics'])+fields('Visit type','visit',['In clinic','Video call']),
+      fields('Doctor','doctor',['Dr Meera Shah','Dr Arun Roy','Dr Anu Menon'])+ '<div id="specialty" aria-live="polite"></div>'+fields('Visit type','visit',['In clinic','Video call']),
       `<strong>${doctor}</strong>`+fields('Day','day',['Monday','Tuesday','Wednesday'])+fields('Time','time',['9:30 am','11:00 am','3:30 pm']),
       `<strong>${doctor}</strong><div>${choices.visit}</div><b>${slot}</b>`,
       `<strong>${doctor}</strong><div>${choices.visit} · ${slot}</div><b>No real appointment was booked.</b>`
@@ -81,6 +81,13 @@
     const action=(metro?['Find route','Continue to ticket','Simulate payment','Start again']:['See times','Review appointment','Confirm demo visit','Start again'])[step];
     box.innerHTML=`<form class="simulation"><small>${metro?'Pune Metro':'Near Doc'} &nbsp; / &nbsp; Demo 0${step+1} of 04</small><h3 tabindex="-1">${title}</h3>${content[step]}<div class="actions">${step>0 && step<3?'<button type="button">Back</button>':''}<button type="submit">${action}</button></div></form>`;
     const form=box.firstElementChild;
+    const doctorField=form.elements.namedItem('doctor');
+    if(doctorField){
+      const specialty=form.querySelector('#specialty');
+      doctorField.setAttribute('aria-describedby','specialty');
+      doctorField.onchange=()=>{specialty.textContent=['General medicine','Dermatology','Paediatrics'][doctorField.selectedIndex]};
+      doctorField.onchange();
+    }
     function move(direction){
       Object.assign(choices,Object.fromEntries(new FormData(form)));
       step=(step+direction)%4;
@@ -90,7 +97,10 @@
     form.onsubmit=e=>{e.preventDefault();move(1)};
     const back=form.querySelector('[type=button]');
     if(back) back.onclick=()=>move(-1);
-    if(focus) form.querySelector('h3').focus();
+    if(focus){
+      form.querySelector('h3').focus({preventScroll:true});
+      form.scrollIntoView({block:'nearest',behavior:'instant'});
+    }
   }
   render(false);
 })();
