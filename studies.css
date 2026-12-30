@@ -1,4 +1,4 @@
-.case .steps{margin-top:var(--space);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);list-style:none}
+.case .steps{margin-top:var(--space);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);list-style:none}
 .steps li{border-top:1px solid var(--rule);padding-top:22px}
 .steps small,.study small{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
 .steps small{color:var(--sub)}
@@ -24,9 +24,9 @@
 .store section+section{background:linear-gradient(154deg,#ffbf8d,#ffe8cd)}
 .store small{letter-spacing:.05em}
 .store h3{font-size:clamp(26px,3vw,48px);margin:10px auto 0;letter-spacing:-.045em}
-.store .device{width:65%;margin:10% auto 0;aspect-ratio:1/1.04;position:relative;overflow:hidden;box-shadow:0 8px 30px #77300026;border-radius:15% 15% 0 0 / 16% 16% 0 0;background:#fff}
-.device img{width:467%;position:absolute;max-width:none;left:-123%;top:-23%}
-.store section+section .device img{left:-243%;top:-123%}
+.store .device{width:65%;margin:10% auto 0;aspect-ratio:1/1.17;position:relative;overflow:hidden;box-shadow:0 8px 30px #77300026;border-radius:15% 15% 0 0 / 16% 16% 0 0;background:#fff}
+.device img{width:396%;position:absolute;max-width:none;left:-95%;top:-8%}
+.store section+section .device img{left:-198%;top:-111%}
 @media(max-width:750px){
  .case .steps,.farm-study{grid-template-columns:1fr;gap:22px}
  .farm-study{padding:24px}
