@@ -11,3 +11,7 @@ The shared theme preference is stored locally. Landscape motion and the footer a
 Keep homepage and archive captions in sync when replacing a cover. Each project has a 720px and a 1440px WebP. Update the individual HTML file and the previous project’s next link when changing the order. The canonical domain and social image paths are in each HTML head and sitemap.xml.
 
 The presentation covers are mockups. Near Doc is a portfolio concept. Pune Metro wireframes were reconstructed from the final screens. The original live project links and existing résumé were retained. Landscape shader adapted from the supplied ryanonline1234 / ease-atlas MIT component.
+
+## Prototype URLs
+
+Edit only `prototypes.js` to add the public HTTPS links for AeroFarms and Near Doc. Each link becomes visible on its case study when the corresponding string is filled. Blank entries stay hidden.
