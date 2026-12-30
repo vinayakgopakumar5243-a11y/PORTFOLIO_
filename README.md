@@ -4,7 +4,7 @@ A static HTML, CSS and JavaScript site. Deploy this directory at the domain root
 
 The homepage features four projects. The Work archive contains six. Project pages use ordinary links and the previous hash routes redirect to the equivalent pages. The next-project links form a loop in archive order.
 
-The shared theme preference is stored locally. Landscape motion and the footer animation respect reduced motion. The homepage uses the bundled ridge artwork if WebGL2 is unavailable.
+All pages use a permanent dark palette. The footer uses an AI-generated night valley illustration. Landscape motion and the footer animation respect reduced motion. The homepage uses the bundled ridge artwork if WebGL2 is unavailable.
 
 ## Editing
 

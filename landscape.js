@@ -638,7 +638,7 @@ const config = {
 
 /* ANIMATION STATE */
 
-let night = document.documentElement.dataset.theme === 'dark';
+
 let raf = 0;
 let visible = true;
 let coverVisible = true;
@@ -1291,16 +1291,10 @@ function draw(now) {
     }
   }
 
-  /* LIGHT AND DARK MODE */
-  const paper = night
-    ? [18 / 255, 18 / 255, 18 / 255]
-    : [1, 1, 1];
-  const ink = night
-    ? [244 / 255, 244 / 255, 244 / 255]
-    : [0.1, 0.1, 0.1];
-  const scale = night
-    ? 0.62 + paper[0] / 0.35 * 0.38
-    : 1;
+  /* Night palette */
+  const paper = [18 / 255, 18 / 255, 17 / 255];
+  const ink = [244 / 255, 244 / 255, 244 / 255];
+  const scale = 0.62 + paper[0] / 0.35 * 0.38;
 
   /* MOUNTAIN LAYERS */
   birdData.fill(0);
@@ -1369,16 +1363,7 @@ function draw(now) {
     ...ink
   );
   gl.uniform3f(
-    L("uSunColor"),
-    ...(
-      night
-        ? ink
-        : [
-            226 / 255,
-            118 / 255,
-            47 / 255
-          ]
-    )
+    L("uSunColor"), ...ink
   );
 
   /* RESPONSIVE SUN AND MOON */
@@ -1424,7 +1409,7 @@ function draw(now) {
     "uBirdLayer",
     flight?.layer ?? -1
   );
-  f("uMoon", night ? 1 : 0);
+  f("uMoon", 1);
   f(
     "uSunGrow",
     1 - (
@@ -1448,12 +1433,7 @@ function draw(now) {
 }
 
 
-document.addEventListener('portfolio:themechange',()=>{
-  night=document.documentElement.dataset.theme==='dark';
-  lastTitleSample=-Infinity;
-  lastLandscapeFrame=0;
-  kick();
-});
+
 
 /* MOUSE PARALLAX */
 

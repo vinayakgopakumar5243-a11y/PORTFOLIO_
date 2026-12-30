@@ -7,20 +7,4 @@
   }
   redirect();
   window.addEventListener('hashchange',redirect);
-  const root = document.documentElement;
-  const button = document.querySelector('[data-theme-toggle]');
-  function sync() {
-    button.setAttribute('aria-label',root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    document.dispatchEvent(new CustomEvent('portfolio:themechange',{detail:{theme:root.dataset.theme}}));
-  }
-  button.addEventListener('click',()=>{
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('vg-theme',root.dataset.theme); } catch {}
-    sync();
-  });
-  window.addEventListener('pageshow',()=>{
-    try {root.dataset.theme=localStorage.getItem('vg-theme') || root.dataset.theme} catch {}
-    sync();
-  });
-  sync();
 })();
